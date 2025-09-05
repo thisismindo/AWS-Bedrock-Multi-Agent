@@ -1,0 +1,10 @@
+.git/
+*.tfstate
+app/*.zip
+platform/.terraform/
+platform/*.hcl
+platform/*tfplan
+platform/*.tfstate
+platform/*.tfstate.backup
+Pipfile
+Pipfile.lock
