@@ -46,6 +46,7 @@ Once deployed, you can interact with your agent via an AWS API gateway. Use the 
 ```bash
 curl -X POST https://<api-gw-id>.execute-api.<aws-region>.amazonaws.com/dev/invoke \
   -H "Content-Type: application/json" \
+  -H "X-API-KEY: <api-gw-api-key>" \
   -d '{
     "agent_id": "<your-agent-id>",
     "alias_id": "<your-agent-alias-id>",
@@ -54,3 +55,5 @@ curl -X POST https://<api-gw-id>.execute-api.<aws-region>.amazonaws.com/dev/invo
 
 Hello! I can help you with a variety of tasks, such as searching the web, sending emails, and managing your calendar. What can I do for you today?
 ```
+
+Note: You can find your AWS API Gateway API Key by visiting the AWS console's API Gateway section.

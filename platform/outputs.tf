@@ -33,3 +33,8 @@ output "lambda_function_arn" {
 output "api_gateway_endpoint" {
   value = module.apigateway.api_endpoint
 }
+
+output "api_gateway_api_key" {
+  value = module.apigateway.api_key
+  sensitive = true
+}

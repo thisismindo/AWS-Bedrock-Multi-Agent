@@ -14,6 +14,7 @@ resource "aws_api_gateway_method" "post_method" {
   resource_id   = aws_api_gateway_resource.agent_resource.id
   http_method   = "POST"
   authorization = "NONE"
+  api_key_required = true
 }
 
 resource "aws_api_gateway_integration" "lambda_integration" {
@@ -42,4 +43,26 @@ resource "aws_lambda_permission" "api_gateway" {
   function_name = var.lambda_name
   principal     = "apigateway.amazonaws.com"
   source_arn    = "arn:aws:execute-api:${var.region}:${var.account_id}:${aws_api_gateway_rest_api.agent_api.id}/*/${aws_api_gateway_method.post_method.http_method}/invoke"
+}
+
+resource "aws_api_gateway_api_key" "agent_api_key" {
+  name        = "BedrockAgentAPIKey"
+  description = "API Key for Bedrock Agent API"
+  enabled     = true
+}
+
+resource "aws_api_gateway_usage_plan" "agent_usage_plan" {
+  name        = "BedrockAgentUsagePlan"
+  description = "Usage plan for Bedrock Agent API"
+
+  api_stages {
+    api_id = aws_api_gateway_rest_api.agent_api.id
+    stage  = aws_api_gateway_stage.agent_stage.stage_name
+  }
+}
+
+resource "aws_api_gateway_usage_plan_key" "agent_usage_plan_key" {
+  key_id        = aws_api_gateway_api_key.agent_api_key.id
+  key_type      = "API_KEY"
+  usage_plan_id = aws_api_gateway_usage_plan.agent_usage_plan.id
 }
