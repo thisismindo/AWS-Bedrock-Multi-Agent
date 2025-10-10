@@ -2,11 +2,11 @@ variable "bedrock_role_arn" {
   type = string
 }
 
-variable "openai_model_id" {
+variable "agent1_model_id" {
   type = string
 }
 
-variable "gemini_model_id" {
+variable "agent2_model_id" {
   type = string
 }
 

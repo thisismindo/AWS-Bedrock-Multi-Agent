@@ -10,10 +10,10 @@ variable "region" {
   type = string
 }
 
-variable "openai_model_arn" {
+variable "agent1_model_arn" {
   type = string
 }
 
-variable "gemini_model_arn" {
+variable "agent2_model_arn" {
   type = string
 }

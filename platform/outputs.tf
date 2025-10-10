@@ -1,25 +1,25 @@
-output "openai_agent_id" {
-  value = module.bedrock_agents.openai_agent_id
+output "agent1_agent_id" {
+  value = module.bedrock_agents.agent1_agent_id
 }
 
-output "gemini_agent_id" {
-  value = module.bedrock_agents.gemini_agent_id
+output "agent2_agent_id" {
+  value = module.bedrock_agents.agent2_agent_id
 }
 
-output "openai_alias_id" {
-  value = module.bedrock_agents.openai_alias_id
+output "agent1_alias_id" {
+  value = module.bedrock_agents.agent1_alias_id
 }
 
-output "gemini_alias_id" {
-  value = module.bedrock_agents.gemini_alias_id
+output "agent2_alias_id" {
+  value = module.bedrock_agents.agent2_alias_id
 }
 
-output "openai_agent_alias_arn" {
-  value = module.bedrock_agents.openai_agent_alias_arn
+output "agent1_agent_alias_arn" {
+  value = module.bedrock_agents.agent1_agent_alias_arn
 }
 
-output "gemini_agent_alias_arn" {
-  value = module.bedrock_agents.gemini_agent_alias_arn
+output "agent2_agent_alias_arn" {
+  value = module.bedrock_agents.agent2_agent_alias_arn
 }
 
 output "debug_partition" {

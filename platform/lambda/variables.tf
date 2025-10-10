@@ -10,18 +10,18 @@ variable "account_id" {
   type = string
 }
 
-variable "openai_agent_alias_arn" {
+variable "agent1_agent_alias_arn" {
   type = string
 }
 
-variable "gemini_agent_alias_arn" {
+variable "agent2_agent_alias_arn" {
   type = string
 }
 
-variable "openai_agent_id" {
+variable "agent1_agent_id" {
   type = string
 }
 
-variable "gemini_agent_id" {
+variable "agent2_agent_id" {
   type = string
 }

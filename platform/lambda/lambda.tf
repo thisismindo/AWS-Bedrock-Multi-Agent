@@ -28,10 +28,10 @@ resource "aws_iam_role_policy" "lambda_policy" {
         Action   = "bedrock:InvokeAgent"
         Effect   = "Allow"
         Resource = [
-          "arn:${var.partition}:bedrock:${var.region}:${var.account_id}:agent/${var.openai_agent_id}",
-          "arn:${var.partition}:bedrock:${var.region}:${var.account_id}:agent/${var.gemini_agent_id}",
-          var.openai_agent_alias_arn,
-          var.gemini_agent_alias_arn
+          "arn:${var.partition}:bedrock:${var.region}:${var.account_id}:agent/${var.agent1_agent_id}",
+          "arn:${var.partition}:bedrock:${var.region}:${var.account_id}:agent/${var.agent2_agent_id}",
+          var.agent1_agent_alias_arn,
+          var.agent2_agent_alias_arn
         ]
       },
       {
