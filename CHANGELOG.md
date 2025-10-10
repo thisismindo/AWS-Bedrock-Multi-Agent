@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Bugs/Hotfix
 10/10/2025
 - Fixed race condition issues.
+- Fixed links for setting up and configuring the AWS CLI.
 
 ### Updated
 10/10/2025
@@ -22,3 +23,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 10/10/2025
 - Implemented agent stabilization and dependency management during initial deployment.
+- Added AWS agent demo screenshot through AWS console in README.

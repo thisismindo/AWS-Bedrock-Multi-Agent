@@ -17,8 +17,8 @@ To get started, you'll need the following tools installed on your system:
 #### **Setup and Configuration**
 
 1.  **AWS CLI Setup**: If this is your first time using the AWS CLI, follow these official guides to install and configure it:
-    * [Install the AWS CLI](https://docs.aws.amazon.com/cli/v1/userguide/cli-chap-install.html)
-    * [Configure the AWS CLI](https://docs.aws.amazon.com/cli/v1/userguide/cli-chap-configure.html)
+    * [Install the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html)
+    * [Configure the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html)
 
 2.  **Terraform Configuration**: Before initializing the project for the first time, review the configuration files:
     * Check `/platform/versions.tf` to ensure the S3 bucket for Terraform state exists in your AWS account and the region is correctly set.
@@ -57,3 +57,10 @@ Hello! I can help you with a variety of tasks, such as searching the web, sendin
 ```
 
 Note: You can find your AWS API Gateway API Key by visiting the AWS console's API Gateway section.
+
+---
+
+### AWS Console Demo
+
+![Screenshot 1](media/aws-console-bedrock-agent-demo.png)
+
