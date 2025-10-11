@@ -1,25 +1,22 @@
-output "agent1_agent_id" {
-  value = aws_bedrockagent_agent.agent1_agent.agent_id
+output "agent_ids" {
+  description = "A map of Bedrock Agent IDs keyed by agent name."
+  value = {
+    for k, v in aws_bedrockagent_agent.agents : k => v.agent_id
+  }
 }
 
-output "agent2_agent_id" {
-  value = aws_bedrockagent_agent.agent2_agent.agent_id
+output "agent_alias_arns" {
+  description = "A map of Bedrock Agent Alias ARNs keyed by agent name."
+  value = {
+    for k, v in aws_bedrockagent_agent_alias.aliases : k => v.agent_alias_arn
+  }
 }
 
-output "agent1_alias_id" {
-  value = aws_bedrockagent_agent_alias.agent1_alias.agent_alias_id
-}
-
-output "agent2_alias_id" {
-  value = aws_bedrockagent_agent_alias.agent2_alias.agent_alias_id
-}
-
-output "agent1_agent_alias_arn" {
-  value = "arn:${var.partition}:bedrock:${var.region}:${var.account_id}:agent-alias/${aws_bedrockagent_agent.agent1_agent.agent_id}/${aws_bedrockagent_agent_alias.agent1_alias.agent_alias_id}"
-}
-
-output "agent2_agent_alias_arn" {
-  value = "arn:${var.partition}:bedrock:${var.region}:${var.account_id}:agent-alias/${aws_bedrockagent_agent.agent2_agent.agent_id}/${aws_bedrockagent_agent_alias.agent2_alias.agent_alias_id}"
+output "agent_alias_ids" {
+  description = "A map of Bedrock Agent Alias IDs keyed by agent name."
+  value = {
+    for k, v in aws_bedrockagent_agent_alias.aliases : k => v.agent_alias_id
+  }
 }
 
 output "debug_partition" {

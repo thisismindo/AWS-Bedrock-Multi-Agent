@@ -32,8 +32,7 @@ resource "aws_iam_role_policy" "bedrock_agent_policy" {
         Action   = "bedrock:InvokeModel"
         Effect   = "Allow"
         Resource = [
-          "arn:${var.partition}:bedrock:${var.region}::foundation-model/${var.agent1_model_arn}",
-          "arn:${var.partition}:bedrock:${var.region}::foundation-model/${var.agent2_model_arn}"
+          for arn in values(var.agent_model_arns) : "arn:${var.partition}:bedrock:${var.region}::foundation-model/${arn}"
         ]
       }
     ]

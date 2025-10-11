@@ -1,25 +1,25 @@
 output "agent1_agent_id" {
-  value = module.bedrock_agents.agent1_agent_id
+  value = module.bedrock_agents.agent_ids["agent1"]
 }
 
 output "agent2_agent_id" {
-  value = module.bedrock_agents.agent2_agent_id
+  value = module.bedrock_agents.agent_ids["agent2"]
 }
 
 output "agent1_alias_id" {
-  value = module.bedrock_agents.agent1_alias_id
+  value = module.bedrock_agents.agent_alias_ids["agent1"]
 }
 
 output "agent2_alias_id" {
-  value = module.bedrock_agents.agent2_alias_id
+  value = module.bedrock_agents.agent_alias_ids["agent2"]
 }
 
 output "agent1_agent_alias_arn" {
-  value = module.bedrock_agents.agent1_agent_alias_arn
+  value = module.bedrock_agents.agent_alias_arns["agent1"]
 }
 
 output "agent2_agent_alias_arn" {
-  value = module.bedrock_agents.agent2_agent_alias_arn
+  value = module.bedrock_agents.agent_alias_arns["agent2"]
 }
 
 output "debug_partition" {

@@ -1,11 +1,24 @@
 module "bedrock_agents" {
   source                    = "./bedrock"
   bedrock_role_arn          = module.iam.bedrock_role_arn
-  agent1_model_id           = data.aws_bedrock_foundation_model.agent1_proxy.model_id
-  agent2_model_id           = data.aws_bedrock_foundation_model.agent2_proxy.model_id
   region                    = local.region
   account_id                = local.account_id
   partition                 = local.partition
+
+  agent_model_configs = {
+    agent1 = {
+      model_id    = data.aws_bedrock_foundation_model.agent1_proxy.model_id
+      instruction = "Act as an Agent1-compatible assistant, providing concise and accurate responses."
+      description = "Agent mimicking Agent1 behavior"
+      alias_name  = "Agent1ProxyAlias"
+    }
+    agent2 = {
+      model_id    = data.aws_bedrock_foundation_model.agent2_proxy.model_id
+      instruction = "Act as a Agent2-compatible assistant, focusing on creative and contextual responses."
+      description = "Agent mimicking Agent2 behavior"
+      alias_name  = "Agent2ProxyAlias"
+    }
+  }
 }
 
 module "lambda" {
@@ -13,10 +26,8 @@ module "lambda" {
   partition               = local.partition
   region                  = local.region
   account_id              = local.account_id
-  agent1_agent_alias_arn  = module.bedrock_agents.agent1_agent_alias_arn
-  agent2_agent_alias_arn  = module.bedrock_agents.agent2_agent_alias_arn
-  agent1_agent_id         = module.bedrock_agents.agent1_agent_id
-  agent2_agent_id         = module.bedrock_agents.agent2_agent_id
+  agent_ids               = module.bedrock_agents.agent_ids
+  agent_alias_arns        = module.bedrock_agents.agent_alias_arns
 }
 
 module "iam" {
@@ -24,8 +35,11 @@ module "iam" {
   account_id       = local.account_id
   partition        = local.partition
   region           = local.region
-  agent1_model_arn = data.aws_bedrock_foundation_model.agent1_proxy.model_id
-  agent2_model_arn = data.aws_bedrock_foundation_model.agent2_proxy.model_id
+
+  agent_model_arns = {
+    agent1 = data.aws_bedrock_foundation_model.agent1_proxy.model_id
+    agent2 = data.aws_bedrock_foundation_model.agent2_proxy.model_id
+  }
 }
 
 module "apigateway" {

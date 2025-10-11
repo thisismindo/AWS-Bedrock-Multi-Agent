@@ -25,14 +25,12 @@ resource "aws_iam_role_policy" "lambda_policy" {
     Version = "2012-10-17"
     Statement = [
       {
-        Action   = "bedrock:InvokeAgent"
-        Effect   = "Allow"
-        Resource = [
-          "arn:${var.partition}:bedrock:${var.region}:${var.account_id}:agent/${var.agent1_agent_id}",
-          "arn:${var.partition}:bedrock:${var.region}:${var.account_id}:agent/${var.agent2_agent_id}",
-          var.agent1_agent_alias_arn,
-          var.agent2_agent_alias_arn
-        ]
+        Action = "bedrock:InvokeAgent"
+        Effect = "Allow"
+        Resource = distinct(flatten([
+          [for id in values(var.agent_ids) : "arn:${var.partition}:bedrock:${var.region}:${var.account_id}:agent/${id}"],
+          values(var.agent_alias_arns)
+        ]))
       },
       {
         Action = [
