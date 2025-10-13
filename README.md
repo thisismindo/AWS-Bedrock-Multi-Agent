@@ -1,12 +1,12 @@
-### **AWS Bedrock - Multi-Agent Deployment**
+### AWS Bedrock - Multi-Agent Deployment
 
 This documentation guides you through deploying a multi-agent system on AWS Bedrock using Terraform.
 
 ---
 
-### **Getting Started**
+### Getting Started
 
-#### **Prerequisites**
+#### Prerequisites
 
 To get started, you'll need the following tools installed on your system:
 
@@ -14,7 +14,7 @@ To get started, you'll need the following tools installed on your system:
 * **AWS CLI**: Version `2.28.14` or later.
 * **Python**: Version `3.12.11` or later.
 
-#### **Setup and Configuration**
+#### Setup and Configuration
 
 1.  **AWS CLI Setup**: If this is your first time using the AWS CLI, follow these official guides to install and configure it:
     * [Install the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html)
@@ -26,7 +26,7 @@ To get started, you'll need the following tools installed on your system:
 
 ---
 
-### **Usage**
+### Usage
 
 Use the provided `make` commands to manage the project lifecycle.
 
@@ -39,7 +39,7 @@ Use the provided `make` commands to manage the project lifecycle.
 
 ---
 
-### **Sample API Request**
+### Sample API Request
 
 Once deployed, you can interact with your agent via an AWS API gateway. Use the following `curl` command as an example:
 
@@ -57,6 +57,14 @@ Hello! I can help you with a variety of tasks, such as searching the web, sendin
 ```
 
 Note: You can find your AWS API Gateway API Key by visiting the AWS console's API Gateway section.
+
+---
+
+### Conversation State Poisoning
+
+Your agent may be encountering *Conversation State Poisoning*. This happens when a single safety violation "contaminates" the entire chat session. Each time the Bedrock Agent processes a message, it resubmits the full conversation history — including any blocked or toxic input — to both the Guardrail and the foundational model for continuous risk evaluation. After detecting a severe violation, the safety system flags the whole session as high-risk and begins rejecting all further input, even harmless ones. This behavior appears as a generic denial message.
+
+Fix: Start a new chat session immediately after any safety-related denial. This clears the agent's current memory and ensures the next interaction begins with a clean, unpoisoned context.
 
 ---
 

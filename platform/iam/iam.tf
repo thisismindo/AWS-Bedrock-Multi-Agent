@@ -34,6 +34,15 @@ resource "aws_iam_role_policy" "bedrock_agent_policy" {
         Resource = [
           for arn in values(var.agent_model_arns) : "arn:${var.partition}:bedrock:${var.region}::foundation-model/${arn}"
         ]
+      },
+      {
+        Action   = [
+          "bedrock:ApplyGuardrail"
+        ]
+        Effect   = "Allow"
+        Resource = [
+          var.guardrail_arn
+        ]
       }
     ]
   })

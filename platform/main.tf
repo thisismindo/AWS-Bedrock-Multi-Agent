@@ -35,6 +35,7 @@ module "iam" {
   account_id       = local.account_id
   partition        = local.partition
   region           = local.region
+  guardrail_arn    = module.bedrock_agents.custom_agent_guardrail_arn
 
   agent_model_arns = {
     agent1 = data.aws_bedrock_foundation_model.agent1_proxy.model_id

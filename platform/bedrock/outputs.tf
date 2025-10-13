@@ -19,6 +19,11 @@ output "agent_alias_ids" {
   }
 }
 
+output "custom_agent_guardrail_arn" {
+  value       = aws_bedrock_guardrail.custom_agent_guardrail.guardrail_arn
+  description = "The ARN of the custom Bedrock Guardrail."
+}
+
 output "debug_partition" {
   value = var.partition
 }

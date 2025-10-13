@@ -17,10 +17,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed links for setting up and configuring the `AWS CLI`.
 
 ### Updated
+10/13/2025
+- Reduced create duration from `180s` to `120s`.
+
 10/10/2025
 - Renamed agents resource to be model-agnostic.
 
 ### Added
+10/13/2025
+- Integrated agent memory functionality.
+- Implemented a custom `Agent Guardrail` to filter and block restricted content (e.g., profanity, PII, hate speech).
+- Documented *Conversation State Poisoning* behavior and mitigation steps in `README.md`.
+
 10/11/2025
 - Implemented dynamic agent provisioning. Now supports creating and managing multiple `Amazon Bedrock Agents` (e.g., agent1, agent2) from a single configuration map.
 - Implemented a robust agent preparation workflow. Deployment now automatically ensures the Bedrock Agent is fully prepared before creating an alias, eliminating race conditions and manual CLI steps.
