@@ -51,5 +51,6 @@ resource "aws_lambda_function" "invoke_agent" {
   role          = aws_iam_role.lambda_role.arn
   handler       = "main.lambda_handler"
   runtime       = "python3.12"
+  timeout       = 30
   source_code_hash = data.archive_file.lambda_zip.output_base64sha256
 }

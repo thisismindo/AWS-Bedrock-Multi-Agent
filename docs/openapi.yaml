@@ -1,0 +1,164 @@
+openapi: 3.0.3
+info:
+  title: Bedrock Multi-Agent API
+  description: |
+    REST API for invoking AWS Bedrock Multi-Agents deployed via this Terraform project.
+
+    This API provides a single endpoint to interact with multiple Bedrock agents
+    configured in the system. Each request requires an API key for authentication.
+  version: 1.4.0
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: https://{apiId}.execute-api.{region}.amazonaws.com/dev
+    description: AWS API Gateway endpoint
+    variables:
+      apiId:
+        description: API Gateway REST API ID
+        default: your-api-id
+      region:
+        description: AWS region
+        default: us-west-2
+
+security:
+  - ApiKeyAuth: []
+
+paths:
+  /invoke:
+    post:
+      summary: Invoke Bedrock Multi-Agents
+      description: |
+        Sends a prompt to a specified Bedrock Agent and returns the agent's response.
+        The agent processes the prompt using its configured foundation model and guardrails.
+
+        Use the `agent_id` and `alias_id` parameters to select which agent to invoke
+        from the available multi-agent pool (e.g., agent1, agent2).
+      operationId: invokeAgent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvokeRequest'
+            examples:
+              basic:
+                summary: Basic invocation
+                value:
+                  agent_id: "ABCD1234XY"
+                  alias_id: "ZYXW9876AB"
+                  prompt: "Hello, how can you assist me today?"
+              withSession:
+                summary: With custom session
+                value:
+                  agent_id: "ABCD1234XY"
+                  alias_id: "ZYXW9876AB"
+                  session_id: "user-123-session-456"
+                  prompt: "What did we discuss earlier?"
+      responses:
+        '200':
+          description: Successful response from the agent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+              example:
+                statusCode: 200
+                body: "Hello! I can help you with a variety of tasks. What can I do for you today?"
+        '400':
+          description: Bad request - missing parameters or invalid JSON
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                missingParams:
+                  summary: Missing required parameters
+                  value:
+                    statusCode: 400
+                    body:
+                      error: "Missing required parameters: agent_id and alias_id must be provided"
+                invalidJson:
+                  summary: Invalid JSON payload
+                  value:
+                    statusCode: 400
+                    body:
+                      error: "Invalid JSON payload"
+        '403':
+          description: Forbidden - invalid or missing API key
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Forbidden"
+        '500':
+          description: Internal server error - agent invocation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                statusCode: 500
+                body:
+                  error: "Failed to invoke agent: Service unavailable"
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-KEY
+      description: API key created by API Gateway usage plan
+
+  schemas:
+    InvokeRequest:
+      type: object
+      required:
+        - agent_id
+        - alias_id
+      properties:
+        agent_id:
+          type: string
+          description: The unique identifier of the Bedrock Agent to invoke
+          example: "ABCD1234XY"
+        alias_id:
+          type: string
+          description: The alias ID of the Bedrock Agent version to use
+          example: "ZYXW9876AB"
+        session_id:
+          type: string
+          description: Optional session identifier for conversation continuity
+          default: "default"
+          example: "user-123-session-456"
+        prompt:
+          type: string
+          description: The input text to send to the agent
+          default: "Hello"
+          example: "Hello, how can you assist me today?"
+
+    SuccessResponse:
+      type: object
+      properties:
+        statusCode:
+          type: integer
+          example: 200
+        body:
+          type: string
+          description: The agent's response text
+
+    ErrorResponse:
+      type: object
+      properties:
+        statusCode:
+          type: integer
+          example: 400
+        body:
+          type: object
+          properties:
+            error:
+              type: string
+              description: Error message describing what went wrong

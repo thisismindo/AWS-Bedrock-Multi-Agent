@@ -29,20 +29,23 @@ resource "aws_iam_role_policy" "bedrock_agent_policy" {
     Version = "2012-10-17"
     Statement = [
       {
-        Action   = "bedrock:InvokeModel"
+        Sid    = "BedrockModelInvoke"
+        Action = [
+          "bedrock:InvokeModel",
+          "bedrock:InvokeModelWithResponseStream"
+        ]
         Effect   = "Allow"
         Resource = [
           for arn in values(var.agent_model_arns) : "arn:${var.partition}:bedrock:${var.region}::foundation-model/${arn}"
         ]
       },
       {
-        Action   = [
+        Sid    = "BedrockGuardrail"
+        Action = [
           "bedrock:ApplyGuardrail"
         ]
         Effect   = "Allow"
-        Resource = [
-          var.guardrail_arn
-        ]
+        Resource = var.guardrail_arn
       }
     ]
   })

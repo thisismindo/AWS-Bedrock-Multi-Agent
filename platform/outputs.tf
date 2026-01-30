@@ -38,3 +38,19 @@ output "api_gateway_api_key" {
   value = module.apigateway.api_key
   sensitive = true
 }
+
+output "cloudwatch_lambda_errors_alarm_arn" {
+  value = module.cloudwatch.lambda_errors_alarm_arn
+}
+
+output "cloudwatch_lambda_throttles_alarm_arn" {
+  value = module.cloudwatch.lambda_throttles_alarm_arn
+}
+
+output "cloudwatch_api_5xx_alarm_arn" {
+  value = module.cloudwatch.api_gateway_5xx_alarm_arn
+}
+
+output "cloudwatch_api_4xx_alarm_arn" {
+  value = module.cloudwatch.api_gateway_4xx_alarm_arn
+}

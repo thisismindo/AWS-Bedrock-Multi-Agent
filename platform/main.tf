@@ -50,3 +50,10 @@ module "apigateway" {
   region           = local.region
   account_id       = local.account_id
 }
+
+module "cloudwatch" {
+  source               = "./cloudwatch"
+  lambda_function_name = module.lambda.lambda_function_name
+  api_gateway_name     = module.apigateway.rest_api_name
+  api_gateway_stage    = module.apigateway.stage_name
+}

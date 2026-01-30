@@ -59,6 +59,11 @@ resource "aws_api_gateway_usage_plan" "agent_usage_plan" {
     api_id = aws_api_gateway_rest_api.agent_api.id
     stage  = aws_api_gateway_stage.agent_stage.stage_name
   }
+
+  throttle_settings {
+    burst_limit = 5000
+    rate_limit  = 10000
+  }
 }
 
 resource "aws_api_gateway_usage_plan_key" "agent_usage_plan_key" {
